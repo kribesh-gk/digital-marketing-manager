@@ -26,6 +26,19 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Mirror built static output into docs/ for GitHub Pages branch deployment (/docs)
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.mkdirSync(docsDir, {recursive: true});
+            for (const entry of ['index.html', '.nojekyll', 'assets']) {
+              const from = path.join(distDir, entry);
+              const to = path.join(docsDir, entry);
+              if (fs.existsSync(from)) {
+                fs.cpSync(from, to, {recursive: true, force: true});
+              }
+            }
+          }
         },
       },
     ],
