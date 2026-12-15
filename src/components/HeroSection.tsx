@@ -97,10 +97,10 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
               </p>
 
               <h1
-                className="font-display mt-5 max-w-2xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
+                className="font-display mt-5 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.95rem] lg:leading-[1.1]"
                 style={{ textWrap: 'balance' }}
               >
-                Growth, E-Commerce &{' '}
+                Brand, Content, Campaigns, Ecommerce &{' '}
                 <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
                   Performance Marketing
                 </span>{' '}

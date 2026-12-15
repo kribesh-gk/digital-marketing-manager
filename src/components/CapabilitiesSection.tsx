@@ -38,7 +38,7 @@ export function CapabilitiesSection() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             Structured across four operational pillars connecting brand awareness and paid media
-            efficiency directly to lead quality, e-commerce conversions, and commercial targets.
+            efficiency directly to lead quality, ecommerce conversions, and commercial targets.
           </p>
         </div>
 

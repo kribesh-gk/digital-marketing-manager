@@ -14,7 +14,7 @@ interface ProjectShowcaseProps {
 const CATEGORIES: ProjectCategory[] = [
   'All',
   'Healthcare',
-  'E-Commerce & Services',
+  'Ecommerce & Services',
   'B2B & Agency',
   'Technology',
 ];

@@ -21,7 +21,7 @@ export interface HeroChannelTab {
 export type ProjectCategory =
   | 'All'
   | 'Healthcare'
-  | 'E-Commerce & Services'
+  | 'Ecommerce & Services'
   | 'B2B & Agency'
   | 'Technology';
 
@@ -74,7 +74,7 @@ export interface ExperienceItem {
 
 export const PROFILE = {
   name: 'Kribesh GK',
-  title: 'Senior Growth Marketing, E-Commerce & Performance Marketing',
+  title: 'Brand, Content, Campaigns, Ecommerce & Performance Marketing Leader',
   location: 'Dubai, UAE',
   phone: '+971 56 174 7917',
   email: 'kribeshgk@gmail.com',
@@ -139,7 +139,7 @@ export const HERO_CHANNELS: HeroChannelTab[] = [
   },
   {
     id: 'cro-ecommerce',
-    label: 'CRO & E-Commerce',
+    label: 'CRO & Ecommerce',
     accent: 'rose',
     headline: 'Full-Funnel Conversion & Journey Optimisation',
     summary:
@@ -193,7 +193,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: 'Digital Marketing, SEO & Social Media Manager',
     location: 'Dubai, UAE',
     period: 'Dec 2022 – Dec 2024',
-    category: 'E-Commerce & Services',
+    category: 'Ecommerce & Services',
     theme: 'cobalt',
     headline: 'Full-Funnel Organic Traffic Scaling & Conversion Architecture',
     summary:
@@ -315,7 +315,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: 'Digital Marketing Head / SEO Lead',
     location: 'Dubai, UAE & Calicut, India',
     period: 'Oct 2014 – May 2018',
-    category: 'E-Commerce & Services',
+    category: 'Ecommerce & Services',
     theme: 'amber',
     headline: 'Marketing Automation, Influencer Partnerships & Technical SEO Foundations',
     summary:
@@ -356,11 +356,11 @@ export const COMPETENCY_PILLARS: CompetencyPillar[] = [
   },
   {
     number: '02',
-    title: 'E-Commerce Growth & Conversion Rate Optimisation',
+    title: 'Ecommerce Growth & Conversion Rate Optimisation',
     description:
       'Optimizing the complete digital commerce journey from traffic capture to checkout and lead submission through structured A/B testing and funnel diagnostics.',
     skills: [
-      'E-Commerce Marketing',
+      'Ecommerce Marketing',
       'Conversion Rate Optimisation',
       'A/B Testing',
       'Digital Sales Funnel',

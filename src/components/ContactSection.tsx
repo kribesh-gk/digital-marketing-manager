@@ -127,7 +127,7 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-300">
                 Based in Dubai, UAE and available for immediate joining across senior growth
-                marketing, e-commerce, and performance leadership roles or strategic advisory.
+                marketing, ecommerce, and performance leadership roles or strategic advisory.
               </p>
 
               {/* Direct Contact List */}
@@ -353,7 +353,7 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
                         <option value="Performance Marketing Consulting">
                           Performance Marketing Consulting
                         </option>
-                        <option value="E-Commerce Growth Audit">E-Commerce Growth Audit</option>
+                        <option value="Ecommerce Growth Audit">Ecommerce Growth Audit</option>
                         <option value="General Inquiry">General Inquiry</option>
                       </select>
                     </div>
