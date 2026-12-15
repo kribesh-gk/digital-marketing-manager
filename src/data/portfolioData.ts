@@ -1,3 +1,7 @@
+import mrodHealthcareImg from '../assets/images/case_mrod_healthcare_1797339628347.jpg';
+import mckleenzCommerceImg from '../assets/images/case_mckleenz_commerce_1797339626042.jpg';
+import agency7gImg from '../assets/images/case_7g_agency_1797339628803.jpg';
+
 export interface KpiHighlight {
   value: string;
   label: string;
@@ -164,7 +168,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     primaryMetricLabel: 'Lead-Generation Growth',
     secondaryMetric: '+25%',
     secondaryMetricLabel: 'Campaign ROI Lift',
-    image: '/src/assets/images/case_mrod_healthcare_1797339628347.jpg',
+    image: mrodHealthcareImg,
     imageAlt: 'Minimalist luxury healthcare clinic interior in Dubai with travertine stone reception',
     featured: true,
     challenge:
@@ -198,7 +202,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     primaryMetricLabel: 'Organic Website Traffic',
     secondaryMetric: '+40%',
     secondaryMetricLabel: 'Conversion Growth',
-    image: '/src/assets/images/case_mckleenz_commerce_1797339626042.jpg',
+    image: mckleenzCommerceImg,
     imageAlt: 'Sunlit contemporary residential interior overlooking the Dubai skyline',
     featured: true,
     challenge:
@@ -231,7 +235,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     primaryMetricLabel: 'Client ROI Improvement',
     secondaryMetric: 'Multi-Sector',
     secondaryMetricLabel: 'UAE Portfolio Accounts',
-    image: '/src/assets/images/case_7g_agency_1797339628803.jpg',
+    image: agency7gImg,
     imageAlt: 'Modern digital marketing agency conference studio with glass partitions',
     featured: true,
     challenge:
