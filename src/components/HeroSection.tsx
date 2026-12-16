@@ -35,10 +35,10 @@ const KPI_BLOCK_STYLES = [
 ];
 
 const IMPACT_BARS = [
-  { label: 'Organic Traffic', pct: 60, value: '+60%', color: 'bg-blue-400' },
+  { label: 'Organic Traffic Growth', pct: 60, value: '+60%', color: 'bg-blue-400' },
   { label: 'Client ROI Lift', pct: 50, value: '+50%', color: 'bg-rose-400' },
-  { label: 'Conversion Lift', pct: 40, value: '+40%', color: 'bg-emerald-400' },
-  { label: 'Lead-Gen Growth', pct: 30, value: '+30%', color: 'bg-amber-300' },
+  { label: 'Website Conversion Lift', pct: 40, value: '+40%', color: 'bg-emerald-400' },
+  { label: 'MROD Google Ads CVR', pct: 39, value: '19.4% (7.14K)', color: 'bg-amber-300' },
 ];
 
 export function HeroSection({ onContactClick }: HeroSectionProps) {

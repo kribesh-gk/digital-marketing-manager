@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDownRight, X } from 'lucide-react';
 import { type CaseStudy, type StudyTheme } from '../data/portfolioData';
 
@@ -57,7 +57,10 @@ const MODAL_THEME: Record<
 };
 
 export function CaseStudyModal({ study, onClose, onInquire }: CaseStudyModalProps) {
+  const [reportImgError, setReportImgError] = useState(false);
+
   useEffect(() => {
+    setReportImgError(false);
     if (!study) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -131,13 +134,22 @@ export function CaseStudyModal({ study, onClose, onInquire }: CaseStudyModalProp
         {/* Modal Body */}
         <div className="space-y-8 p-6 sm:p-8">
           <div>
-            <p className={`text-xs font-semibold ${theme.roleText}`}>{study.role}</p>
+            <p className={`text-xs font-semibold ${theme.roleText}`}>
+              {study.category} · {study.role}
+            </p>
             <h2
               id="case-study-modal-title"
               className="font-display mt-2 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl"
             >
               {study.headline}
             </h2>
+
+            {study.clients && study.clients.length > 0 && (
+              <p className="mt-2.5 text-sm font-semibold text-zinc-900">
+                Featured Brands / Clients: {study.clients.join(' · ')}
+              </p>
+            )}
+
             <p className="mt-3 text-base leading-relaxed text-slate-600">{study.summary}</p>
           </div>
 
@@ -152,6 +164,87 @@ export function CaseStudyModal({ study, onClose, onInquire }: CaseStudyModalProp
               </div>
             ))}
           </div>
+
+          {/* Detailed Google Ads Performance Report (MROD Health Care) */}
+          {study.adReport && (
+            <div className="rounded-2xl border border-emerald-200 bg-slate-950 p-5 text-white sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-display text-base font-bold text-white">
+                  {study.adReport.accountName}
+                </h3>
+                <span className="font-mono text-xs text-amber-300 tabular-nums">
+                  {study.adReport.dateRange} · {study.adReport.campaignsCount}
+                </span>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="rounded-lg bg-[#1A73E8] p-3">
+                  <div className="text-[11px] text-blue-100">Clicks</div>
+                  <div className="font-mono text-xl font-bold tabular-nums">
+                    {study.adReport.clicks}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-[#D93025] p-3">
+                  <div className="text-[11px] text-rose-100">Conversions</div>
+                  <div className="font-mono text-xl font-bold tabular-nums">
+                    {study.adReport.conversions}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-emerald-600 p-3">
+                  <div className="text-[11px] text-emerald-100">Cost / Conversion</div>
+                  <div className="font-mono text-xl font-bold tabular-nums">
+                    {study.adReport.costPerConversion}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-amber-400 p-3 text-zinc-950">
+                  <div className="text-[11px] font-semibold text-zinc-800">Total Cost</div>
+                  <div className="font-mono text-xl font-bold tabular-nums">
+                    {study.adReport.totalSpend}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white/10 p-3">
+                  <div className="text-[11px] text-slate-300">Conversion Rate</div>
+                  <div className="font-mono text-xl font-bold text-emerald-300 tabular-nums">
+                    {study.adReport.conversionRate}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white/10 p-3">
+                  <div className="text-[11px] text-slate-300">Avg. CPC</div>
+                  <div className="font-mono text-xl font-bold text-sky-300 tabular-nums">
+                    {study.adReport.avgCpc}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 overflow-hidden rounded-xl border border-white/15 bg-white">
+                {reportImgError ? (
+                  <div className="p-4 text-center text-xs text-zinc-700">
+                    Google Ads Verified Report: 36.8K Clicks · 7.14K Conversions · AED 45.56 CPA · AED 325K Spend
+                  </div>
+                ) : (
+                  <img
+                    src={study.adReport.reportImage}
+                    alt={study.adReport.reportImageAlt}
+                    referrerPolicy="no-referrer"
+                    onError={() => setReportImgError(true)}
+                    className="h-auto w-full object-contain"
+                  />
+                )}
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {study.adReport.conversionPillars.map((pillar) => (
+                  <div key={pillar.title} className="rounded-lg bg-white/5 p-3">
+                    <div className="font-mono text-xs font-bold text-amber-300 tabular-nums">
+                      {pillar.metric}
+                    </div>
+                    <div className="mt-1 text-xs font-semibold text-white">{pillar.title}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-300">{pillar.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Challenge */}
           <div className="border-t border-slate-200 pt-6">
