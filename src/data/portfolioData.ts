@@ -114,12 +114,14 @@ export const PROFILE = {
   phone: '+971 56 174 7917',
   email: 'kribeshgk@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kribesh-gk/',
-  portfolioUrl: 'https://kribesh-gk.dcms.site/',
+  photo: './assets/aistudio/kribesh-gurukkan_d3746fd7.webp',
+  photoAlt:
+    'Kribesh GK — Brand, Content, Campaigns, Ecommerce & Performance Marketing Leader in Dubai, UAE',
   availability: 'Available for Immediate Joining',
   licence: 'UAE Driving Licence',
-  experienceYears: '13+ Years Experience (4+ Years in UAE)',
+  experienceYears: '13+ Years Experience (5+ Years in UAE)',
   summary:
-    'Strategic Digital Marketing and Performance Marketing professional with 13+ years of experience across healthcare, FMCG food & beverage, real estate, travel & tourism, banking, technology, and retail—including 4+ years in the UAE. Proven track record in scaling full-funnel customer acquisition, paid media ROAS, organic search visibility, and conversion rate optimisation.',
+    'Strategic Digital Marketing and Performance Marketing professional with 13+ years of experience across healthcare, FMCG food & beverage, real estate, travel & tourism, banking, technology, and retail—including 5+ years in the UAE. Proven track record in scaling full-funnel customer acquisition, paid media ROAS, organic search visibility, and conversion rate optimisation.',
 };
 
 export const KPI_HIGHLIGHTS: KpiHighlight[] = [

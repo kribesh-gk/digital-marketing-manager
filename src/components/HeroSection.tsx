@@ -1,53 +1,21 @@
 import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Check, Copy } from 'lucide-react';
-import { HERO_CHANNELS, KPI_HIGHLIGHTS, PROFILE } from '../data/portfolioData';
+import { KPI_HIGHLIGHTS, PROFILE } from '../data/portfolioData';
 
 interface HeroSectionProps {
   onContactClick: () => void;
 }
 
-const CHANNEL_ACCENT_CLASSES = {
-  cobalt: {
-    metricText: 'text-sky-300',
-    metricBox: 'border border-blue-500/30 bg-blue-950/50',
-    bar: 'bg-blue-500',
-    tabActive: 'bg-blue-600 text-white shadow-sm',
-  },
-  emerald: {
-    metricText: 'text-emerald-300',
-    metricBox: 'border border-emerald-500/30 bg-emerald-950/50',
-    bar: 'bg-emerald-500',
-    tabActive: 'bg-emerald-600 text-white shadow-sm',
-  },
-  rose: {
-    metricText: 'text-rose-300',
-    metricBox: 'border border-rose-500/30 bg-rose-950/50',
-    bar: 'bg-rose-500',
-    tabActive: 'bg-rose-600 text-white shadow-sm',
-  },
-};
-
 const KPI_BLOCK_STYLES = [
-  'bg-gradient-to-br from-[#1D4ED8] to-[#1E3A8A] text-white',
-  'bg-gradient-to-br from-[#059669] to-[#065F46] text-white',
-  'bg-gradient-to-br from-[#E11D48] to-[#9F1239] text-white',
-  'bg-gradient-to-br from-[#FBBF24] to-[#F59E0B] text-zinc-950',
-];
-
-const IMPACT_BARS = [
-  { label: 'Organic Traffic Growth', pct: 60, value: '+60%', color: 'bg-blue-400' },
-  { label: 'Client ROI Lift', pct: 50, value: '+50%', color: 'bg-rose-400' },
-  { label: 'Website Conversion Lift', pct: 40, value: '+40%', color: 'bg-emerald-400' },
-  { label: 'MROD Google Ads CVR', pct: 39, value: '19.4% (7.14K)', color: 'bg-amber-300' },
+  'bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white',
+  'bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-700 text-white',
+  'bg-gradient-to-br from-rose-500 via-pink-600 to-fuchsia-700 text-white',
+  'bg-gradient-to-br from-amber-300 via-amber-400 to-orange-400 text-zinc-950',
 ];
 
 export function HeroSection({ onContactClick }: HeroSectionProps) {
-  const [activeChannelId, setActiveChannelId] = useState(HERO_CHANNELS[0].id);
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const activeChannel =
-    HERO_CHANNELS.find((channel) => channel.id === activeChannelId) ?? HERO_CHANNELS[0];
-  const accentStyle = CHANNEL_ACCENT_CLASSES[activeChannel.accent];
+  const [photoError, setPhotoError] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -62,20 +30,24 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#0B1021] pt-12 pb-16 text-white sm:pt-16 sm:pb-20"
+      className="relative overflow-hidden bg-gradient-to-br from-[#0F0C29] via-[#1B1454] to-[#0B2242] pt-12 pb-16 text-white sm:pt-16 sm:pb-20"
     >
       {/* Multi-Chromatic Atmospheric Gradient Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-[480px] w-[560px] rounded-full bg-blue-600/20 blur-3xl"
+        className="pointer-events-none absolute -top-32 right-0 h-[480px] w-[560px] rounded-full bg-cyan-500/20 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-40 -left-24 h-[380px] w-[420px] rounded-full bg-emerald-500/15 blur-3xl"
+        className="pointer-events-none absolute top-40 -left-24 h-[380px] w-[420px] rounded-full bg-emerald-400/20 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/3 h-[320px] w-[440px] rounded-full bg-rose-500/15 blur-3xl"
+        className="pointer-events-none absolute bottom-0 right-1/3 h-[320px] w-[440px] rounded-full bg-rose-500/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-12 left-1/3 h-[280px] w-[360px] rounded-full bg-amber-400/15 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -86,11 +58,11 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
             <div>
               <p className="text-sm font-medium text-amber-300">
                 <span>{PROFILE.location}</span>
-                <span aria-hidden="true" className="mx-2 text-indigo-400">
+                <span aria-hidden="true" className="mx-2 text-cyan-300">
                   ·
                 </span>
-                <span className="text-slate-200">{PROFILE.experienceYears}</span>
-                <span aria-hidden="true" className="mx-2 text-indigo-400">
+                <span className="text-slate-100">{PROFILE.experienceYears}</span>
+                <span aria-hidden="true" className="mx-2 text-cyan-300">
                   ·
                 </span>
                 <span className="text-emerald-300">{PROFILE.availability}</span>
@@ -101,13 +73,13 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
                 style={{ textWrap: 'balance' }}
               >
                 Brand, Content, Campaigns, Ecommerce &{' '}
-                <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-300 via-rose-300 to-cyan-300 bg-clip-text text-transparent">
                   Performance Marketing
                 </span>{' '}
                 Leader.
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-indigo-100/90 sm:text-[17px]">
                 {PROFILE.summary}
               </p>
             </div>
@@ -118,7 +90,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
                 <button
                   type="button"
                   onClick={onContactClick}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors duration-150 hover:bg-amber-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1021] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-amber-500/20 transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0C29] cursor-pointer"
                 >
                   <span>Discuss a Role or Project</span>
                   <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -126,14 +98,14 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
 
                 <a
                   href="#work"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-indigo-400/40 bg-indigo-950/60 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:border-indigo-300 hover:bg-indigo-900/70 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1021]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-cyan-300/40 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors duration-150 hover:border-cyan-200 hover:bg-white/20 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0C29]"
                 >
                   <span>View Case Studies</span>
                 </a>
               </div>
 
               {/* Direct Links */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-indigo-900/70 pt-5 text-sm text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-sm text-indigo-100">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -146,7 +118,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
+                      <Copy className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
                       <span>{PROFILE.email}</span>
                     </>
                   )}
@@ -159,108 +131,53 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
                   className="inline-flex items-center gap-1 font-medium text-white transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-sm"
                 >
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
                 </a>
 
-                <span className="text-slate-400">{PROFILE.licence}</span>
+                <span className="text-indigo-200/80">{PROFILE.licence}</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive Colorful Full-Funnel Performance Matrix */}
+          {/* Right Column: Editorial Executive Portrait */}
           <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-indigo-700/50 bg-[#121A36]/95 p-6 shadow-2xl sm:p-7">
-              <div>
-                <div className="flex items-center justify-between gap-4 border-b border-indigo-800/70 pb-4">
-                  <span className="font-display text-sm font-semibold text-white">
-                    Full-Funnel Growth Architecture
-                  </span>
-                  <span className="font-mono text-xs text-amber-300 tabular-nums">2012 – 2026</span>
-                </div>
-
-                {/* Interactive Segmented Control */}
-                <div
-                  role="tablist"
-                  aria-label="Growth marketing disciplines"
-                  className="mt-4 grid grid-cols-3 gap-1 rounded-lg bg-[#0B1021] p-1"
-                >
-                  {HERO_CHANNELS.map((channel) => {
-                    const isActive = channel.id === activeChannel.id;
-                    const tabTheme = CHANNEL_ACCENT_CLASSES[channel.accent].tabActive;
-                    return (
-                      <button
-                        key={channel.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveChannelId(channel.id)}
-                        className={`rounded-md px-2.5 py-2 text-xs font-medium transition-colors duration-150 whitespace-nowrap truncate cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-                          isActive ? tabTheme : 'text-slate-300 hover:text-white'
-                        }`}
-                      >
-                        {channel.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-5">
-                  <h2 className="font-display text-lg font-semibold tracking-tight text-white">
-                    {activeChannel.headline}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    {activeChannel.summary}
-                  </p>
-                </div>
-
-                {/* Multi-Chromatic Uplift Visualizer */}
-                <div className="mt-5 space-y-2.5 border-t border-indigo-800/60 pt-4">
-                  {IMPACT_BARS.map((bar) => (
-                    <div key={bar.label} className="space-y-1">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-300">{bar.label}</span>
-                        <span className="font-mono font-semibold text-white tabular-nums">
-                          {bar.value}
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0B1021]">
-                        <div
-                          className={`h-full rounded-full ${bar.color}`}
-                          style={{ width: `${bar.pct}%` }}
-                        />
-                      </div>
+            <div className="relative h-full min-h-[380px] overflow-hidden rounded-2xl border border-amber-300/35 bg-[#121A36] shadow-2xl aspect-[4/5] lg:aspect-auto">
+              {photoError ? (
+                <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-indigo-900 via-violet-900 to-[#0B2242] p-7">
+                  <div className="text-xs font-semibold text-amber-300">
+                    {PROFILE.location} · {PROFILE.experienceYears}
+                  </div>
+                  <div>
+                    <div className="font-display text-3xl font-bold text-white">
+                      {PROFILE.name}
                     </div>
-                  ))}
+                    <p className="mt-2 text-sm text-indigo-100">{PROFILE.title}</p>
+                  </div>
                 </div>
-              </div>
-
-              <div className="mt-5 space-y-4 border-t border-indigo-800/60 pt-4">
-                <div className="grid grid-cols-2 gap-3">
-                  {activeChannel.metrics.map((metric) => (
-                    <div key={metric.label} className={`rounded-xl p-3.5 ${accentStyle.metricBox}`}>
-                      <div
-                        className={`font-mono text-2xl font-semibold tracking-tight tabular-nums ${accentStyle.metricText}`}
-                      >
-                        {metric.value}
-                      </div>
-                      <div className="mt-1 text-xs font-medium text-slate-200">{metric.label}</div>
+              ) : (
+                <>
+                  <img
+                    src={PROFILE.photo}
+                    alt={PROFILE.photoAlt}
+                    referrerPolicy="no-referrer"
+                    onError={() => setPhotoError(true)}
+                    className="h-full w-full object-cover object-[58%_16%]"
+                  />
+                  {/* Measured Bottom Scrim for High-Contrast Caption */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0B1021]/95 via-[#0B1021]/55 to-transparent"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                    <div className="font-display text-lg font-bold text-white">
+                      {PROFILE.name}
                     </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300">
-                  {activeChannel.tools.map((tool, index) => (
-                    <span key={tool} className="inline-flex items-center">
-                      <span>{tool}</span>
-                      {index < activeChannel.tools.length - 1 && (
-                        <span aria-hidden="true" className="ml-2 text-indigo-400">
-                          ·
-                        </span>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                    <p className="mt-0.5 text-xs font-medium text-amber-200">
+                      {PROFILE.location} · 13+ Years Experience · 5+ Years in UAE
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -286,7 +203,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
                 </div>
                 <p
                   className={`mt-1 text-xs leading-relaxed ${
-                    isLightCard ? 'text-zinc-800' : 'text-white/85'
+                    isLightCard ? 'text-zinc-900' : 'text-white/90'
                   }`}
                 >
                   {kpi.context}

@@ -25,7 +25,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-indigo-900/60 bg-[#0B1021]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-violet-500/30 bg-gradient-to-r from-[#0F0C29]/95 via-[#1C1654]/95 to-[#0B1938]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single text element wordmark */}
         <a
@@ -53,7 +53,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
           <button
             type="button"
             onClick={onContactClick}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors duration-150 hover:bg-amber-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1021] cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 px-4 py-2 text-sm font-semibold text-zinc-950 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0C29] cursor-pointer"
           >
             Get in Touch
           </button>

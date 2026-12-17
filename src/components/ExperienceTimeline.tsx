@@ -12,7 +12,10 @@ export function ExperienceTimeline() {
       : EXPERIENCE_TIMELINE.filter((item) => item.region === regionFilter);
 
   return (
-    <section id="experience" className="border-b border-slate-200 bg-white py-16 sm:py-24">
+    <section
+      id="experience"
+      className="border-b border-indigo-100 bg-gradient-to-b from-white via-violet-50/50 to-sky-50/60 py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
@@ -28,7 +31,7 @@ export function ExperienceTimeline() {
           <div
             role="group"
             aria-label="Filter career experience by region"
-            className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 self-start sm:self-auto"
+            className="flex items-center gap-1 rounded-xl border border-indigo-100 bg-white p-1 shadow-sm self-start sm:self-auto"
           >
             {(['All', 'UAE', 'India'] as RegionFilter[]).map((region) => {
               const isSelected = regionFilter === region;
@@ -45,8 +48,8 @@ export function ExperienceTimeline() {
                   onClick={() => setRegionFilter(region)}
                   className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                     isSelected
-                      ? 'bg-[#0B1021] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-zinc-950'
+                      ? 'bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-rose-50 hover:text-zinc-950'
                   }`}
                 >
                   {label}

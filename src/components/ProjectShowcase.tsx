@@ -97,12 +97,12 @@ const THEME_STYLES: Record<
 };
 
 const ROSTER_COLORS = [
-  'border-emerald-200 bg-emerald-50/70 text-emerald-900',
-  'border-amber-200 bg-amber-50/80 text-amber-950',
-  'border-indigo-200 bg-indigo-50/70 text-indigo-950',
-  'border-teal-200 bg-teal-50/70 text-teal-950',
-  'border-rose-200 bg-rose-50/70 text-rose-950',
-  'border-blue-200 bg-blue-50/70 text-blue-950',
+  'bg-gradient-to-br from-emerald-500 to-teal-700 text-white border-transparent shadow-md',
+  'bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 border-transparent shadow-md',
+  'bg-gradient-to-br from-indigo-600 to-violet-700 text-white border-transparent shadow-md',
+  'bg-gradient-to-br from-teal-500 to-cyan-700 text-white border-transparent shadow-md',
+  'bg-gradient-to-br from-rose-500 to-pink-700 text-white border-transparent shadow-md',
+  'bg-gradient-to-br from-blue-600 to-indigo-700 text-white border-transparent shadow-md',
 ];
 
 function CaseStudyImage({ study }: { study: CaseStudy }) {
@@ -149,7 +149,10 @@ export function ProjectShowcase({ onSelectCaseStudy }: ProjectShowcaseProps) {
       : CASE_STUDIES.filter((study) => study.category === selectedCategory);
 
   return (
-    <section id="work" className="border-b border-slate-200 bg-white py-16 sm:py-24">
+    <section
+      id="work"
+      className="border-b border-indigo-100 bg-gradient-to-b from-indigo-50/80 via-rose-50/40 to-amber-50/60 py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
@@ -324,7 +327,7 @@ export function ProjectShowcase({ onSelectCaseStudy }: ProjectShowcaseProps) {
           <div
             role="group"
             aria-label="Filter case studies by industry"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1.5"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-indigo-100 bg-white/90 p-1.5 shadow-sm"
           >
             {CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category;
@@ -335,8 +338,8 @@ export function ProjectShowcase({ onSelectCaseStudy }: ProjectShowcaseProps) {
                   onClick={() => setSelectedCategory(category)}
                   className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                     isSelected
-                      ? 'bg-[#0B1021] text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-white/70 hover:text-zinc-950'
+                      ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-indigo-50 hover:text-zinc-950'
                   }`}
                 >
                   {category}

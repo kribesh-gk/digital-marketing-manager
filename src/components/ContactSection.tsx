@@ -102,15 +102,15 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-gradient-to-br from-[#0B1021] via-[#131D42] to-[#1E1B4B] py-16 text-white sm:py-24"
+      className="relative overflow-hidden bg-gradient-to-br from-[#0F0C29] via-[#26196E] to-[#0A3447] py-16 text-white sm:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 right-12 h-72 w-72 rounded-full bg-amber-400/15 blur-3xl"
+        className="pointer-events-none absolute top-12 right-12 h-72 w-72 rounded-full bg-rose-500/20 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -199,7 +199,7 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-indigo-800/70 pt-6 text-sm font-medium">
+            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-indigo-700/60 pt-6 text-sm font-medium">
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
@@ -207,15 +207,6 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
                 className="inline-flex items-center gap-1.5 text-white hover:text-amber-300"
               >
                 <span>LinkedIn Profile</span>
-                <ArrowUpRight className="h-4 w-4 text-amber-300" aria-hidden="true" />
-              </a>
-              <a
-                href={PROFILE.portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-white hover:text-amber-300"
-              >
-                <span>Previous Portfolio Site</span>
                 <ArrowUpRight className="h-4 w-4 text-amber-300" aria-hidden="true" />
               </a>
             </div>
